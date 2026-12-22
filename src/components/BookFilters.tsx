@@ -17,7 +17,11 @@ const BookFilters = () => {
   const sortByList = ['title', 'genres', 'price'];
   const sortOrderList = ['asc', 'desc'];
   const { search, price } = params;
-  const { register, handleSubmit } = useForm<BookQueryInput, undefined, BookQuery>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<BookQueryInput, undefined, BookQuery>({
     resolver: zodResolver(bookQuerySchema),
   });
   const submit = useSubmit();
@@ -49,6 +53,7 @@ const BookFilters = () => {
           size="input-sm"
           defaultValue={search}
           register={register}
+          error={errors.search}
         />
         <FormSelect
           label="Genre"

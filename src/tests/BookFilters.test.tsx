@@ -127,5 +127,18 @@ describe('book filters', () => {
     expect(searchParamsArg.get('maxPrice')).toBe('1000');
   });
 
+  test('shows validation error when search exceeds 255 characters', async () => {
+    renderComponent({ search: '', price: 300 });
+    const user = userEvent.setup();
+
+    const searchInput = screen.getByLabelText(/search book/i);
+    fireEvent.change(searchInput, { target: { value: 'a'.repeat(256) } });
+    await user.click(screen.getByRole('button', { name: /search/i }));
+
+    expect(
+      await screen.findByText(/search query must be 255 characters or less/i)
+    ).toBeInTheDocument();
+    expect(mockSubmit).not.toHaveBeenCalled();
+  });
 
 });

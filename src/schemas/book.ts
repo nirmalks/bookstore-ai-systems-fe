@@ -2,7 +2,10 @@ import z from "zod";
 import { metaSchema } from "./api";
 
 export const bookQuerySchema = z.object({
-  search: z.string().optional(),
+  search: z
+    .string()
+    .max(255, "Search query must be 255 characters or less")
+    .optional(),
   genre: z.string().optional(),
   sort: z.string().optional(),
   minPrice: z.coerce.number().optional(),
@@ -47,6 +50,7 @@ export const bookSchema = z.object({
   isbn: z.string(),
   publishedDate: z.string(),
   genreIds: z.array(z.number()),
+  description: z.string().optional().nullable(),
   imagePath: z.string().optional().nullable(),
   quantity: z.number().default(1),
 })
