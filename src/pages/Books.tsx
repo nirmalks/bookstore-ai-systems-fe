@@ -10,26 +10,41 @@ const booksSearchUrl = '/books/search';
 const getGenreUrl = '/genres';
 
 const allBooksQuery = (queryParams: QueryParams) => {
-  const { search, genre, sort, minPrice, maxPrice, shipping, page } =
-    bookQuerySchema.parse(queryParams);
+  const {
+    search,
+    genre,
+    sort,
+    minPrice,
+    maxPrice,
+    shipping,
+    page,
+    sortBy,
+    sortOrder,
+} = bookQuerySchema.parse(queryParams);
 
-  return {
-    queryKey: [
-      'books',
-      search ?? '',
-      genre ?? '',
-      sort ?? 'a-z',
-      minPrice ?? 0,
-      maxPrice ?? 1000,
-      shipping ?? false,
-      page ?? 1,
-    ],
-    queryFn: () =>
-      api.get(booksSearchUrl, {
-        params: queryParams,
-      }),
-    retry: 2,
-  };
+return {
+  queryKey: [
+    'books',
+    search ?? '',
+    genre ?? '',
+    sort ?? 'a-z',
+    minPrice ?? 0,
+    maxPrice ?? 1000,
+    shipping ?? false,
+    page ?? 1,
+    sortBy ?? 'title',
+    sortOrder ?? 'asc',
+    'HYBRID',
+  ],
+  queryFn: () =>
+    api.get(booksSearchUrl, {
+      params: {
+        ...queryParams,
+        mode: 'HYBRID',
+      },
+    }),
+  retry: 2,
+};
 };
 
 const genreQuery = () => {
